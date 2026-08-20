@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroSpeak UI Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#202124;
+  --muted:#5F6368;
+  --faint:#80868B;
+  --line:#DDE2E7;
+  --line-soft:#EDF0F3;
+  --surface:#F8F9FA;
+  --shell:#F1F3F4;
+  --white:#FFFFFF;
+
+  --blue:#1A73E8;      --blue-p:#E8F0FE;
+  --green:#1E8E3E;     --green-p:#E6F4EA;
+  --amber:#E37400;     --amber-p:#FEF3DC;
+  --red:#D93025;       --red-p:#FCE8E6;
+  --violet:#8430CE;    --violet-p:#F3E8FD;
+  --teal:#03897B;      --teal-p:#DEF5F1;
+
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--shell);color:var(--ink);
+  font-family:var(--body);font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+.part{padding:64px 0 20px}
+.part:first-of-type{padding-top:52px}
+.part-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:12px}
+.part-key{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--blue);background:var(--blue-p);padding:4px 10px;border-radius:100px}
+.part-head h2{font-family:var(--display);font-size:30px;letter-spacing:-.02em;margin:0;font-weight:600}
+.part-head p{margin:0;color:var(--muted);font-size:14px;max-width:54ch}
+
+.frame{margin:0}
+.cap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.cap .num{font-family:var(--mono);font-size:12px;color:var(--blue)}
+.cap .nm{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:-.01em}
+.cap .ch{font-family:var(--mono);font-size:10.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:2px 7px;border-radius:100px}
+.cap .note{flex-basis:100%;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:44px 28px;padding-top:34px}
+.device{
+  width:100%;max-width:320px;aspect-ratio:320/648;
+  background:var(--white);border-radius:26px;border:1px solid var(--line);
+  box-shadow:0 0 0 7px #E6E9EC, 0 18px 38px -22px rgba(32,33,36,.5);
+  overflow:hidden;position:relative;display:flex;flex-direction:column;
+}
+.status-bar{flex:0 0 auto;height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.04em}
+.scr{flex:1;display:flex;flex-direction:column;padding:16px 20px 20px;min-height:0}
+.scr-top{display:flex;align-items:center;gap:8px;margin-bottom:auto}
+.brandmark{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:-.01em}
+.scr-back{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+.mode-chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;background:var(--blue-p);color:var(--blue);border-radius:100px}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:0}
+.p-h{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.015em;margin:0}
+.p-sub{font-size:13.5px;color:var(--muted);margin:0;max-width:24ch}
+.p-word{font-family:var(--display);font-weight:700;font-size:46px;letter-spacing:-.03em;line-height:1;margin:0}
+.p-glyph{font-family:var(--display);font-weight:700;font-size:84px;line-height:1;margin:0;letter-spacing:-.04em;color:var(--blue)}
+.p-label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0}
+.p-phase{font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;margin:0}
+.p-phase.rest{color:var(--faint)}
+.p-phase.cue{color:var(--amber)}
+.p-phase.img{color:var(--teal)}
+
+.ring{width:96px;height:96px;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring .rnum{font-family:var(--display);font-size:30px;font-weight:600}
+.pulse{width:74px;height:74px;border-radius:50%;background:var(--green-p);display:grid;place-items:center;position:relative}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--green);opacity:.5;animation:halo 2.4s ease-out infinite}
+.pulse i{width:20px;height:20px;border-radius:50%;background:var(--green);display:block}
+@keyframes halo{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.85);opacity:0}}
+.dots{display:flex;gap:10px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--teal);opacity:.25;animation:dot 1.35s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes dot{0%,100%{opacity:.22;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+.spin{width:54px;height:54px;border-radius:50%;border:3px solid var(--blue-p);border-top-color:var(--blue);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.statlist{width:100%;border-top:1px solid var(--line-soft)}
+.statrow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.statrow .v{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--green)}
+
+.btn{display:block;width:100%;text-align:center;padding:15px 16px;border-radius:100px;background:var(--blue);color:#fff;border:0;font-family:var(--display);font-size:14px;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--blue-p);color:var(--blue)}
+.btn.quiet{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500}
+.btn.sig{background:var(--teal);color:#fff}
+.btn-row{display:flex;gap:8px;width:100%}
+.foot{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+
+.card-mode{width:100%;text-align:left;padding:15px;border-radius:14px;display:block}
+.card-mode + .card-mode{margin-top:10px}
+.card-mode.q{background:var(--blue-p)}
+.card-mode.a{background:var(--violet-p)}
+.card-mode.n{background:var(--amber-p)}
+.card-mode h4{font-family:var(--display);font-size:16px;font-weight:600;margin:0 0 3px;letter-spacing:-.01em}
+.card-mode p{margin:0 0 9px;font-size:12.5px;color:var(--muted);line-height:1.35}
+.card-mode .set{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+.card-mode.q .set{color:var(--blue)}
+.card-mode.a .set{color:var(--violet)}
+.card-mode.n .set{color:var(--amber)}
+
+.buffer{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;min-height:76px;font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:.06em}
+.caret{display:inline-block;width:2px;height:24px;background:var(--blue);vertical-align:-4px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.keyrow{display:flex;gap:6px;width:100%}
+.key{flex:1;padding:11px 4px;text-align:center;border-radius:100px;background:var(--surface);border:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted)}
+.sugg{display:flex;gap:8px;width:100%}
+.sugg b{flex:1;text-align:center;padding:11px;border:1px dashed var(--violet);border-radius:100px;font-family:var(--display);font-size:14px;font-weight:600;color:var(--violet);background:var(--violet-p)}
+.hist{width:100%}
+.hist .row{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+.hist .t{font-family:var(--mono);font-size:11.5px;color:var(--faint);width:44px;flex:0 0 auto}
+.hist .w{font-family:var(--display);font-size:17px;font-weight:600}
+.said{font-size:15px;color:var(--muted);font-style:italic}
+.accepted-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);background:var(--green-p);padding:6px 12px;border-radius:100px}
+.speak{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border:1px solid var(--line);background:var(--surface);border-radius:100px;font-family:var(--display);font-weight:600;font-size:14px;color:var(--ink)}
+.qbar{width:100%;height:6px;background:var(--line-soft);border-radius:3px;overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--red)}
+.icon{width:18px;height:18px;flex:0 0 auto}
+.icon.big{width:38px;height:38px}
+.icon-halo{width:72px;height:72px;border-radius:50%;display:grid;place-items:center}
+.icon-halo.amber{background:var(--amber-p);color:var(--amber)}
+.icon-halo.red{background:var(--red-p);color:var(--red)}
+</style>
+<style>
+.consoles{display:flex;flex-direction:column;gap:52px;padding-top:34px}
+.cframe{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 14px 34px -24px rgba(32,33,36,.45)}
+.cbar{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.tl{display:flex;gap:6px}
+.tl i{width:10px;height:10px;border-radius:50%;display:block}
+.tl i:nth-child(1){background:#FBBFBB}.tl i:nth-child(2){background:#FCE0A8}.tl i:nth-child(3){background:#B7E1C3}
+.crumb{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.06em}
+.crumb b{color:var(--ink);font-weight:500}
+.cbar .right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--green);letter-spacing:.1em}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:dot 1.6s ease-in-out infinite}
+.cbody{padding:22px}
+.cbody.flush{padding:0}
+.with-nav{display:grid;grid-template-columns:206px 1fr}
+.cnav{border-right:1px solid var(--line);padding:18px 12px;background:var(--surface)}
+.cnav a{display:block;padding:9px 14px;font-size:13px;color:var(--muted);text-decoration:none;border-radius:100px}
+.cnav a.on{color:var(--blue);background:var(--blue-p);font-weight:600}
+
+.chead{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 14px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g-side{grid-template-columns:1.15fr 1fr}
+.tile{border:1px solid var(--line);background:var(--white);border-radius:12px;padding:16px}
+.tile.soft{background:var(--surface)}
+.tile.b{background:var(--blue-p);border-color:#D2E3FC}
+.tile.g{background:var(--green-p);border-color:#CEEAD6}
+.tile .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.tile .v{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1;margin:0}
+.tile .v small{font-size:15px;color:var(--muted);font-weight:400;letter-spacing:0}
+.tile .m{font-family:var(--mono);font-size:11px;color:var(--faint);margin:7px 0 0}
+.rows{width:100%;border-collapse:collapse;font-size:13px}
+.rows th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:500;padding:0 12px 9px 0;border-bottom:1px solid var(--line)}
+.rows td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line-soft);color:var(--ink)}
+.rows td.num,.rows th.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;padding-right:0}
+.rows tr.best td{background:var(--green-p)}
+.rows tr.best td:first-child{font-weight:600;border-radius:8px 0 0 8px;padding-left:10px}
+.rows tr.best td:last-child{border-radius:0 8px 8px 0}
+.bar{display:block;height:8px;background:var(--line-soft);border-radius:100px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:100px}
+.bar i.v2{background:var(--violet)}
+.bar i.v3{background:var(--green)}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--muted)}
+.kv:last-child{border-bottom:0}
+.kv b{font-family:var(--mono);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+.dimtext{color:var(--faint)}
+.ok{color:var(--green)}.warnc{color:var(--amber)}.badc{color:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:100px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.pill.ok{background:var(--green-p);border-color:#CEEAD6;color:var(--green)}
+.pill.warn{background:var(--amber-p);border-color:#FBE3B4;color:var(--amber)}
+.pill.ph{background:var(--violet-p);border:1px dashed var(--violet);color:var(--violet)}
+.pill.info{background:var(--blue-p);border-color:#D2E3FC;color:var(--blue)}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:100px;padding:3px}
+.seg span{padding:8px 16px;font-size:12.5px;color:var(--muted);border-radius:100px}
+.seg span.on{background:var(--blue);color:#fff;font-weight:600}
+.chk{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);padding:6px 0}
+.radio{display:flex;flex-direction:column;gap:2px}
+.radio label{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:9px 12px;border-radius:100px}
+.radio label.on{color:var(--blue);background:var(--blue-p);font-weight:600}
+.rd{width:14px;height:14px;border-radius:50%;border:1.5px solid #BDC1C6;flex:0 0 auto;background:#fff}
+.radio label.on .rd{border-color:var(--blue);box-shadow:inset 0 0 0 3px var(--blue)}
+
+.progress{margin:0 0 12px}
+.progress .lb{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.progress .track{height:9px;background:var(--line-soft);border-radius:100px;overflow:hidden}
+.progress .track i{display:block;height:100%;border-radius:100px}
+.progress.rest .track i{background:#BDC1C6}
+.progress.cue .track i{background:var(--amber)}
+.progress.img .track i{background:var(--teal)}
+
+.tree{font-family:var(--mono);font-size:12.5px;line-height:2;color:var(--muted)}
+.tree .lvl0{color:var(--ink);font-weight:600}
+.tree .lvl1{padding-left:14px}
+.tree .lvl2{padding-left:32px}
+.tree .lvl2.on{color:var(--blue);font-weight:600}
+
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;margin-top:8px}
+.branch::before{content:"";position:absolute;left:50%;top:-22px;width:1px;height:22px;background:var(--line)}
+.bcol{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}
+.bcol.alt{border-color:#CEEAD6;background:var(--green-p)}
+.bcol h5{font-family:var(--display);font-size:15px;font-weight:600;margin:0 0 3px;letter-spacing:-.01em}
+.bcol .who{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{font-size:12.5px;color:var(--ink);padding:8px 0 8px 26px;border-bottom:1px solid rgba(32,33,36,.07);position:relative;counter-increment:s}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:9px;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.bcol.alt .steps li::before{color:var(--green)}
+
+.tracebox{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px}
+.tracebox .lb{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.tracebox svg{display:block;width:100%;height:52px}
+
+.monitor{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.chanrow{display:grid;grid-template-columns:56px 1fr 62px;align-items:center;border-bottom:1px solid var(--line-soft)}
+.chanrow:last-child{border-bottom:0}
+.chanrow .cn{font-family:var(--mono);font-size:11px;color:var(--muted);padding-left:12px;letter-spacing:.06em}
+.chanrow .cw{overflow:hidden;height:38px;background:var(--surface)}
+.chanrow .cw svg{display:block;height:38px;width:200%}
+.chanrow .cq{font-family:var(--mono);font-size:10px;text-align:right;padding-right:12px}
+.scroll-g{animation:scroll 9s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.wintrack{position:relative;height:80px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.wintrack .tlabel{position:absolute;top:7px;left:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint)}
+.win{position:absolute;height:22px;border-radius:100px;background:var(--blue-p);border:1px solid #C3DAFB;font-family:var(--mono);font-size:9.5px;color:var(--blue);display:flex;align-items:center;padding-left:10px;letter-spacing:.08em}
+
+.cm{display:grid;grid-template-columns:64px repeat(10,1fr);gap:3px;align-items:center}
+.cm .rl{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-align:right;padding-right:7px}
+.cm .cl{font-family:var(--mono);font-size:9px;color:var(--faint);writing-mode:vertical-rl;transform:rotate(180deg);height:52px;display:flex;align-items:flex-end;justify-content:center}
+.cm .cell{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font-family:var(--mono);font-size:9px}
+
+.pipe{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pipe .st{flex:1;padding:14px;border-right:1px solid var(--line);background:var(--surface)}
+.pipe .st:last-child{border-right:0}
+.pipe .st .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.pipe .st .s{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
+.probs{display:flex;flex-direction:column;gap:10px}
+.prob{display:grid;grid-template-columns:70px 1fr 42px;align-items:center;gap:10px;font-size:12.5px}
+.prob .pn{font-family:var(--display);font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.prob.top .pn{color:var(--ink)}
+.prob .pv{font-family:var(--mono);text-align:right;color:var(--faint);font-variant-numeric:tabular-nums}
+.prob.top .pv{color:var(--ink)}
+.gauge{position:relative;height:9px;background:var(--line-soft);border-radius:100px}
+.gauge i{display:block;height:100%;background:#AECBFA;border-radius:100px}
+.prob.top .gauge i{background:var(--blue)}
+.gauge .thr{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--amber);border-radius:2px}
+.decide{border-radius:12px;padding:16px;border:1px solid}
+.decide.acc{border-color:#CEEAD6;background:var(--green-p)}
+.decide.rej{border-color:#FBE3B4;background:var(--amber-p)}
+.decide .big{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.01em;margin:6px 0 0}
+.decide .kv{border-bottom-color:rgba(32,33,36,.08)}
+
+.scalp{display:block;width:100%;max-width:280px;margin:0 auto}
+.el-lbl{font-family:var(--mono);font-size:8.5px;fill:#5F6368}
+
+@media (max-width:900px){
+  .with-nav{grid-template-columns:1fr}
+  .cnav{display:none}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3,.g2,.g-side{grid-template-columns:1fr}
+  .branch{grid-template-columns:1fr}
+  .branch::before{display:none}
+  .cm{grid-template-columns:48px repeat(10,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-speak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+  </symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 12.5 5.5 5.5L20 6.5"/>
+  </symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="7" rx="1.6"/><rect x="18" y="13" width="4" height="7" rx="1.6"/>
+  </symbol>
+</svg>
+<section class="part wrap" id="mobile">
+  <div class="part-head">
+    <span class="part-key">A</span>
+    <h2>Flutter communication app</h2>
+    <p>What the person using the system sees. No ICA, no filter bands, no raw traces. One plain state at a time.</p>
+  </div>
+
+  <div class="phones">
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>9:41</span><span>P-014 · SESSION 03</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="brandmark">NeuroSpeak</span></div>
+          <div class="center">
+            <div class="pulse"><i></i></div>
+            <h3 class="p-h">Ready to communicate</h3>
+            <p class="p-sub">Headset contact is good. Nothing to adjust.</p>
+          </div>
+          <div class="statlist">
+            <div class="statrow"><span>Headset signal</span><span class="v"><i class="dot"></i>Ready</span></div>
+            <div class="statrow"><span>Laptop</span><span class="v"><i class="dot"></i>Connected</span></div>
+            <div class="statrow"><span>Communication</span><span class="v"><i class="dot"></i>Available</span></div>
+          </div>
+          <div class="foot"><button class="btn">Start communicating</button></div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">01</span><span class="nm">Connection and ready</span><span class="ch">Ch. 3.1.2</span>
+        <span class="note">One rolled-up state. The 14 channel breakdown lives on the console, never here.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>9:42</span><span>P-014 · SESSION 03</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="brandmark">NeuroSpeak</span></div>
+          <div style="margin:18px 0 14px"><h3 class="p-h" style="text-align:left">What do you want to say?</h3></div>
+          <div>
+            <div class="card-mode q">
+              <h4>Quick commands</h4>
+              <p>Everyday needs, one thought each.</p>
+              <span class="set">YES · NO · HELP · WATER · +6</span>
+            </div>
+            <div class="card-mode a">
+              <h4>Alphabet</h4>
+              <p>Spell words and full messages.</p>
+              <span class="set">A to Z</span>
+            </div>
+            <div class="card-mode n">
+              <h4>Numbers</h4>
+              <p>Times, amounts, room numbers.</p>
+              <span class="set">0 to 9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">02</span><span class="nm">Mode selection</span><span class="ch">Ch. 3.4</span>
+        <span class="note">Three modes means three separate classifiers. The choice made here decides which model receives the window.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>9:43</span><span>TRIAL 19 / 80</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="mode-chip">Quick commands</span></div>
+          <div class="center">
+            <p class="p-phase rest">Rest</p>
+            <div class="ring">
+              <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="43" fill="none" stroke="#EDF0F3" stroke-width="5"/><circle cx="48" cy="48" r="43" fill="none" stroke="#BDC1C6" stroke-width="5" stroke-linecap="round" stroke-dasharray="270" stroke-dashoffset="150"/></svg>
+              <span class="rnum">2</span>
+            </div>
+            <h3 class="p-h">Relax and stay still</h3>
+            <p class="p-sub">Do not think of the word yet.</p>
+          </div>
+          <div class="statlist" style="border-top:0">
+            <div class="statrow" style="border-bottom:0"><span>Signal quality</span><span class="v"><i class="dot"></i>Good</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">03a</span><span class="nm">Trial: rest</span><span class="ch">Ch. 3.2</span></figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>9:43</span><span>TRIAL 19 / 80</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="mode-chip">Quick commands</span><span class="pill warn">Recording</span></div>
+          <div class="center">
+            <p class="p-phase cue">Cue</p>
+            <h2 class="p-word">WATER</h2>
+            <p class="p-sub">Get ready to imagine saying this word.</p>
+          </div>
+          <div class="statlist" style="border-top:0">
+            <div class="statrow" style="border-bottom:0"><span>Signal quality</span><span class="v"><i class="dot"></i>Good</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">03b</span><span class="nm">Trial: cue <span class="dimtext">(recording variant)</span></span><span class="ch">Ch. 3.2</span>
+        <span class="note">Only shown while collecting labelled data. The cue is the ground truth.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>9:43</span><span>TRIAL 19 / 80</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="mode-chip">Quick commands</span><span class="pill warn">Recording</span></div>
+          <div class="center">
+            <p class="p-phase img">Imagine the word</p>
+            <h2 class="p-word">WATER</h2>
+            <div class="dots"><i></i><i></i><i></i></div>
+            <p class="p-sub">Say it in your head. Do not move your lips.</p>
+          </div>
+          <div class="statlist" style="border-top:0">
+            <div class="statrow" style="border-bottom:0"><span>Window</span><span class="v">2.0 s</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">03c</span><span class="nm">Trial: imagine</span><span class="ch">Ch. 3.2</span></figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>10:41</span><span>LIVE</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="mode-chip">Quick commands</span><span class="pill ok">Live</span></div>
+          <div class="center">
+            <p class="p-phase img">Imagine your command</p>
+            <div class="dots"><i></i><i></i><i></i></div>
+            <p class="p-sub" style="max-width:22ch">Pick one word and say it in your head.</p>
+          </div>
+          <div class="statlist" style="border-top:0">
+            <div class="statrow" style="border-bottom:0"><span>Signal quality</span><span class="v"><i class="dot"></i>Good</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">03d</span><span class="nm">Trial: imagine <span class="dimtext">(live variant)</span></span><span class="ch">Ch. 3.2 · 3.10</span>
+        <span class="note">No target word. During real use the system has nothing to display until it decodes.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>10:41</span><span>LIVE</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="mode-chip">Quick commands</span></div>
+          <div class="center">
+            <div class="spin"></div>
+            <h3 class="p-h">Decoding</h3>
+            <p class="p-sub">Stay still for a moment.</p>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">04</span><span class="nm">Decoding</span><span class="ch">Ch. 3.8</span>
+        <span class="note">Preprocessing stages stay on the laptop. Here it is one wait.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>10:42</span><span>LIVE</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="mode-chip">Quick commands</span></div>
+          <div class="center">
+            <span class="accepted-pill"><svg class="icon" style="width:13px;height:13px"><use href="#i-check"/></svg>Accepted</span>
+            <h2 class="p-word">WATER</h2>
+            <p class="said">"I need water."</p>
+            <button class="speak"><svg class="icon"><use href="#i-speak"/></svg>Speak aloud</button>
+          </div>
+          <div class="foot"><button class="btn">New command</button></div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">05</span><span class="nm">Command accepted</span><span class="ch">Ch. 3.10</span>
+        <span class="note">"Accepted" replaces "71% confident". The number is measured, logged and shown on the console, not to the patient.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>10:44</span><span>LIVE</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="mode-chip">Quick commands</span></div>
+          <div class="center">
+            <span class="icon-halo amber"><svg class="icon big"><use href="#i-retry"/></svg></span>
+            <h3 class="p-h">Let us try that once more</h3>
+            <p class="p-sub">The reading was not clear enough to be sure which command you meant.</p>
+          </div>
+          <div class="statlist">
+            <div class="statrow"><span>Signal quality</span><span class="v"><i class="dot"></i>Good</span></div>
+          </div>
+          <div class="foot"><button class="btn">Try again</button><button class="btn quiet">Change mode</button></div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">06a</span><span class="nm">Rejected: low confidence</span><span class="ch">Ch. 3.10</span>
+        <span class="note">Signal was fine, the classifier was not. Retry costs one trial.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>10:45</span><span>LIVE</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="mode-chip">Quick commands</span></div>
+          <div class="center">
+            <span class="icon-halo red"><svg class="icon big"><use href="#i-headset"/></svg></span>
+            <h3 class="p-h">The headset needs adjusting</h3>
+            <p class="p-sub">Ask your caregiver to check the contacts before trying again.</p>
+            <div style="width:100%;padding:0 6px">
+              <div class="qbar"><i style="width:31%"></i></div>
+              <p class="p-label" style="margin-top:8px">Signal quality: low</p>
+            </div>
+          </div>
+          <div class="foot"><button class="btn sec">Check again</button></div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">06b</span><span class="nm">Rejected: poor contact</span><span class="ch">Ch. 3.1.2 · 3.10</span>
+        <span class="note">A separate state from 06a. Same rejection, different cause, different fix.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>10:46</span><span>LIVE</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="mode-chip">Quick commands</span></div>
+          <p class="p-label" style="margin:18px 0 4px">Said today</p>
+          <div class="hist">
+            <div class="row"><span class="t">10:42</span><span class="w">WATER</span></div>
+            <div class="row"><span class="t">10:40</span><span class="w">YES</span></div>
+            <div class="row"><span class="t">10:38</span><span class="w">PAIN</span></div>
+            <div class="row"><span class="t">10:31</span><span class="w">TOILET</span></div>
+            <div class="row"><span class="t">10:22</span><span class="w">NO</span></div>
+          </div>
+          <div class="foot" style="margin-top:auto"><button class="btn">New command</button></div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">07</span><span class="nm">Recent commands</span><span class="ch">interface layer</span>
+        <span class="note">Not required by the methodology. A display over accepted outputs so a caregiver can catch up.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>11:02</span><span>LIVE</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="scr-back">Alphabet</span></div>
+          <p class="p-label" style="margin:16px 0 7px">Message</p>
+          <div class="buffer">HEL<span class="caret"></span></div>
+          <div style="text-align:center;margin:18px 0 6px">
+            <p class="p-label" style="margin-bottom:6px">Just decoded</p>
+            <p class="p-glyph">L</p>
+          </div>
+          <div class="foot">
+            <button class="btn sig">Next letter</button>
+            <div class="keyrow"><span class="key">SPACE</span><span class="key">DELETE</span><span class="key">CLEAR</span></div>
+            <button class="btn sec">Confirm message</button>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">08</span><span class="nm">Alphabet: building</span><span class="ch">Ch. 3.4</span>
+        <span class="note">Accepted letters append to the buffer. Space, delete and clear are editing controls, not classes.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>11:03</span><span>LIVE</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="scr-back">Alphabet</span></div>
+          <p class="p-label" style="margin:16px 0 7px">Message</p>
+          <div class="buffer">HEL<span class="caret"></span></div>
+          <div style="margin:18px 0 0">
+            <p class="p-label" style="margin-bottom:8px;color:#8430CE">Suggestions: typed, not decoded</p>
+            <div class="sugg"><b>HELP</b><b>HELLO</b></div>
+          </div>
+          <div class="foot" style="margin-top:auto">
+            <button class="btn sig">Next letter</button>
+            <div class="keyrow"><span class="key">SPACE</span><span class="key">DELETE</span><span class="key">CLEAR</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">09</span><span class="nm">Alphabet: word suggestions</span><span class="ch">Ch. 3.4 · optional</span>
+        <span class="note">Dashed violet marks anything the language model produced. Solid blue means it came from EEG. The distinction must survive the defense.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>11:05</span><span>LIVE</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="scr-back">Alphabet</span></div>
+          <div class="center">
+            <p class="p-label">Your message</p>
+            <div class="buffer" style="font-size:22px;text-align:left">HELP ME PLEASE</div>
+            <button class="speak" style="margin-top:6px"><svg class="icon"><use href="#i-speak"/></svg>Speak aloud</button>
+          </div>
+          <div class="foot">
+            <div class="btn-row">
+              <button class="btn quiet" style="flex:1">Edit</button>
+              <button class="btn" style="flex:1">New message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">10</span><span class="nm">Alphabet: confirm and speak</span><span class="ch">Ch. 3.4</span></figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="device">
+        <div class="status-bar"><span>11:20</span><span>LIVE</span></div>
+        <div class="scr">
+          <div class="scr-top"><span class="scr-back">Numbers</span></div>
+          <p class="p-label" style="margin:16px 0 7px">Number</p>
+          <div class="buffer" style="letter-spacing:.12em">120<span class="caret"></span></div>
+          <div style="text-align:center;margin:18px 0 6px">
+            <p class="p-label" style="margin-bottom:6px">Just decoded</p>
+            <p class="p-glyph">0</p>
+          </div>
+          <div class="foot">
+            <button class="btn sig">Next digit</button>
+            <div class="keyrow"><span class="key">DELETE</span><span class="key">CLEAR</span></div>
+            <button class="btn sec">Confirm number</button>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap">
+        <span class="num">11</span><span class="nm">Numbers: entry</span><span class="ch">Ch. 3.4</span>
+        <span class="note">Same buffer pattern as alphabet, minus space. Serves times, doses, ages and room numbers.</span>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+<section class="part wrap" id="console">
+  <div class="part-head">
+    <span class="part-key">B</span>
+    <h2>Research console</h2>
+    <p>The laptop node. Acquisition, preprocessing, training, evaluation and the real-time decision layer. Everything the phone deliberately hides.</p>
+  </div>
+
+  <div class="consoles">
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar">
+          <span class="tl"><i></i><i></i><i></i></span>
+          <span class="crumb">NeuroSpeak Research Console / <b>Overview</b></span>
+          <span class="right"><span class="live"><i></i>STREAMING</span><span class="pill info">128 SPS</span></span>
+        </div>
+        <div class="cbody flush">
+          <div class="with-nav">
+            <nav class="cnav">
+              <a href="#console" class="on">Overview</a>
+              <a href="#console">Acquisition</a><a href="#console">EEG monitor</a><a href="#console">Sessions</a>
+              <a href="#console">Preprocessing</a><a href="#console">Models</a><a href="#console">Evaluation</a>
+              <a href="#console">Real-time test</a><a href="#console">Feasibility</a><a href="#console">Participants</a>
+              <a href="#console">Settings</a>
+            </nav>
+            <div style="padding:22px">
+              <p class="chead">System status</p>
+              <div class="grid g4" style="margin-bottom:24px">
+                <div class="tile soft"><p class="k">EPOC X</p><p class="v" style="font-size:17px"><span class="ok">&#9679;</span> Connected</p><p class="m">14 ch, 13 acceptable</p></div>
+                <div class="tile soft"><p class="k">Receiver</p><p class="v" style="font-size:17px"><span class="ok">&#9679;</span> Streaming</p><p class="m">0 dropped samples</p></div>
+                <div class="tile soft"><p class="k">Inference API</p><p class="v" style="font-size:17px"><span class="ok">&#9679;</span> Running</p><p class="m">ws://localhost:8765</p></div>
+                <div class="tile soft"><p class="k">Flutter app</p><p class="v" style="font-size:17px"><span class="ok">&#9679;</span> Paired</p><p class="m">Android, 42 ms RTT</p></div>
+              </div>
+              <div class="grid g-side">
+                <div>
+                  <p class="chead">Current participant</p>
+                  <div class="tile b">
+                    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+                      <span style="font-family:var(--display);font-size:28px;font-weight:600;letter-spacing:-.02em">P-014</span>
+                      <span class="pill">Session 03</span><span class="pill ok">Quick command</span>
+                    </div>
+                    <div class="progress img"><div class="lb"><span>Trials collected</span><span>42 / 80</span></div><div class="track"><i style="width:52.5%"></i></div></div>
+                    <div class="kv"><span>Usable trials</span><b>39</b></div>
+                    <div class="kv"><span>Rejected for artifact</span><b class="warnc">3</b></div>
+                    <div class="kv"><span>Elapsed</span><b>00:24:18</b></div>
+                  </div>
+                </div>
+                <div>
+                  <p class="chead">Session log</p>
+                  <div class="tile soft" style="font-family:var(--mono);font-size:11.5px;line-height:2.05;color:var(--muted)">
+                    <div><span class="dimtext">10:41:02</span> &nbsp;trial 042 · WATER · <span class="ok">usable</span></div>
+                    <div><span class="dimtext">10:40:31</span> &nbsp;trial 041 · YES &nbsp;&nbsp;· <span class="ok">usable</span></div>
+                    <div><span class="dimtext">10:39:58</span> &nbsp;trial 040 · HELP &nbsp;· <span class="warnc">rejected, blink</span></div>
+                    <div><span class="dimtext">10:39:20</span> &nbsp;trial 039 · NO &nbsp;&nbsp;&nbsp;· <span class="ok">usable</span></div>
+                    <div><span class="dimtext">10:38:47</span> &nbsp;FC6 contact dropped to fair</div>
+                    <div><span class="dimtext">10:38:11</span> &nbsp;trial 038 · WATER · <span class="ok">usable</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">12</span><span class="nm">Overview</span><span class="ch">Ch. 3.1 · 3.2</span>
+        <span class="note">Sidebar shown once here. Remaining console frames use the title bar alone so the content gets the width.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Headset setup</b></span>
+          <span class="right"><span class="pill ok">13 / 14 acceptable</span></span></div>
+        <div class="cbody">
+          <div class="grid g-side">
+            <div>
+              <p class="chead">Contact quality, Emotiv EPOC X</p>
+              <svg class="scalp" viewBox="0 0 200 200" role="img" aria-label="Scalp map of 14 electrode positions">
+                <path d="M100 20 l-9 12 h18 z" fill="#DDE2E7"/>
+                <ellipse cx="26" cy="100" rx="7" ry="14" fill="none" stroke="#DDE2E7" stroke-width="2"/>
+                <ellipse cx="174" cy="100" rx="7" ry="14" fill="none" stroke="#DDE2E7" stroke-width="2"/>
+                <circle cx="100" cy="100" r="72" fill="#F8F9FA" stroke="#DDE2E7" stroke-width="2"/>
+                <line x1="28" y1="100" x2="172" y2="100" stroke="#EDF0F3"/>
+                <line x1="100" y1="28" x2="100" y2="172" stroke="#EDF0F3"/>
+                <g id="electrodes"></g>
+              </svg>
+              <p class="mono dimtext" style="font-size:11px;text-align:center;margin-top:10px">
+                <span class="ok">&#9679;</span> good &nbsp; <span class="warnc">&#9679;</span> fair &nbsp; <span class="badc">&#9679;</span> poor
+              </p>
+            </div>
+            <div>
+              <p class="chead">Channels</p>
+              <div id="chanTable" style="columns:2;column-gap:24px"></div>
+              <div class="tile g" style="margin-top:18px">
+                <p class="k">Acceptable contacts</p>
+                <p class="v">13<small> / 14</small></p>
+                <p class="m">92.9% of channels, logged per session as a practical feasibility metric</p>
+              </div>
+              <div class="chk" style="margin-top:10px"><span class="badc">&#9679;</span> FC6 below threshold, reseat before starting acquisition</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">13</span><span class="nm">Headset setup and contact quality</span><span class="ch">Ch. 3.1.2 · 3.11</span>
+        <span class="note">The screen behind the phone's single word "Ready".</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Acquisition</b></span>
+          <span class="right"><span class="live"><i></i>RECORDING</span></span></div>
+        <div class="cbody">
+          <div class="grid g-side">
+            <div>
+              <p class="chead">Session</p>
+              <div class="grid g3" style="margin-bottom:20px">
+                <div class="tile soft"><p class="k">Participant</p><p class="v" style="font-size:22px">P-014</p></div>
+                <div class="tile soft"><p class="k">Mode</p><p class="v" style="font-size:22px">Quick</p><p class="m">10-class set</p></div>
+                <div class="tile soft"><p class="k">Class set</p><p class="v" style="font-size:22px">Pilot 4</p><p class="m">YES NO HELP WATER</p></div>
+              </div>
+              <div class="tile">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px">
+                  <span class="mono dimtext" style="font-size:11px;letter-spacing:.14em">TRIAL 19 / 80</span>
+                  <span style="font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.01em">WATER</span>
+                </div>
+                <div class="progress rest"><div class="lb"><span>Rest</span><span>2.0 s</span></div><div class="track"><i style="width:100%"></i></div></div>
+                <div class="progress cue"><div class="lb"><span>Cue</span><span>1.0 s</span></div><div class="track"><i style="width:100%"></i></div></div>
+                <div class="progress img"><div class="lb"><span>Imagine</span><span>1.2 / 2.0 s</span></div><div class="track"><i style="width:60%"></i></div></div>
+              </div>
+              <div style="margin-top:18px">
+                <span class="seg"><span class="on">Pause</span><span>Discard trial</span><span>Abort session</span></span>
+              </div>
+            </div>
+            <div>
+              <p class="chead">Stream health</p>
+              <div class="tile soft">
+                <div class="kv"><span>Contact quality</span><b>13 / 14</b></div>
+                <div class="kv"><span>Stream</span><b class="ok">Stable</b></div>
+                <div class="kv"><span>Dropped samples</span><b>0</b></div>
+                <div class="kv"><span>Interruptions</span><b>1</b></div>
+              </div>
+              <p class="chead" style="margin-top:20px">Class balance</p>
+              <div class="tile" id="balance"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">14</span><span class="nm">Acquisition session</span><span class="ch">Ch. 3.2</span>
+        <span class="note">Researcher control for the same trial the phone is running in 03a to 03c.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>EEG monitor</b></span>
+          <span class="right"><span class="pill ok">128 SPS primary</span><span class="pill">256 SPS secondary</span><span class="live"><i></i>LIVE</span></span></div>
+        <div class="cbody">
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+            <span class="seg"><span class="on">10 s</span><span>30 s</span><span>60 s</span></span>
+            <span class="pill">Raw, unfiltered</span>
+            <span class="mono dimtext" style="font-size:11px;margin-left:auto">Interruptions 0 &nbsp;·&nbsp; Dropped samples 0</span>
+          </div>
+          <div class="monitor" id="monitor"></div>
+          <p class="mono dimtext" style="font-size:11px;margin-top:12px">
+            256 SPS is offered only where the acquisition path reports support for it. 128 SPS remains the recording standard for all sessions.
+          </p>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">15</span><span class="nm">Raw EEG monitor</span><span class="ch">Ch. 3.1.3</span></figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Sessions and dataset</b></span>
+          <span class="right"><span class="pill">Raw is read-only</span></span></div>
+        <div class="cbody">
+          <div class="grid" style="grid-template-columns:1fr 1.4fr;gap:22px">
+            <div>
+              <p class="chead">Recordings</p>
+              <div class="tile soft">
+                <div class="tree">
+                  <div class="lvl0">P-014</div>
+                  <div class="lvl1">Session 03 · quick command</div>
+                  <div class="lvl2">trial_001 · WATER</div>
+                  <div class="lvl2">trial_002 · HELP</div>
+                  <div class="lvl2 on">trial_003 · YES</div>
+                  <div class="lvl2">trial_004 · NO</div>
+                  <div class="lvl1">Session 02 · alphabet</div>
+                  <div class="lvl1">Session 01 · quick command</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:14px">
+                <span class="pill ok">Raw data</span><span class="pill">Processing runs: 4</span>
+              </div>
+            </div>
+            <div>
+              <p class="chead">Trial metadata: P014 / S03 / trial_003</p>
+              <div class="grid g2">
+                <div class="tile soft">
+                  <div class="kv"><span>Class label</span><b>YES</b></div>
+                  <div class="kv"><span>Sampling rate</span><b>128 Hz</b></div>
+                  <div class="kv"><span>Channels</span><b>14</b></div>
+                  <div class="kv"><span>Contact quality</span><b>13 / 14</b></div>
+                  <div class="kv"><span>Usable</span><b class="ok">Yes</b></div>
+                </div>
+                <div class="tile soft">
+                  <div class="kv"><span>Recorded</span><b>10:39:20</b></div>
+                  <div class="kv"><span>Rest marker</span><b>t + 0.000 s</b></div>
+                  <div class="kv"><span>Cue marker</span><b>t + 2.000 s</b></div>
+                  <div class="kv"><span>Imagine marker</span><b>t + 3.000 s</b></div>
+                  <div class="kv"><span>Trial end</span><b>t + 5.000 s</b></div>
+                </div>
+              </div>
+              <p class="chead" style="margin-top:20px">Derived files</p>
+              <table class="rows">
+                <thead><tr><th>Artefact</th><th>Origin</th><th class="num">Size</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">trial_003_raw.edf</td><td><span class="pill ok">Raw, preserved</span></td><td class="num">412 KB</td></tr>
+                  <tr><td class="mono">run_02_baseline.npy</td><td><span class="pill">Conventional</span></td><td class="num">96 KB</td></tr>
+                  <tr><td class="mono">run_03_neurospeak.npy</td><td><span class="pill info">NeuroSpeak</span></td><td class="num">96 KB</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">16</span><span class="nm">Dataset browser</span><span class="ch">Ch. 3.3</span>
+        <span class="note">Raw stays untouched and separately listed. Every processed file names the run that made it.</span>
+      </figcaption>
+    </figure>
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Preprocessing comparison</b></span>
+          <span class="right"><span class="pill">Same raw trial, same partitions, same classifier</span></span></div>
+        <div class="cbody">
+          <div style="text-align:center;margin-bottom:6px">
+            <span class="pill info">P014 / S03 / trial_003 · WATER</span>
+          </div>
+          <div class="branch">
+            <div class="bcol">
+              <h5>Conventional pipeline</h5>
+              <p class="who">Baseline arm</p>
+              <ol class="steps">
+                <li>FIR band-pass filtering</li>
+                <li>Frequency band decomposition</li>
+                <li>Amplitude normalisation</li>
+              </ol>
+            </div>
+            <div class="bcol alt">
+              <h5>NeuroSpeak pipeline</h5>
+              <p class="who">Proposed arm</p>
+              <ol class="steps">
+                <li>Line-noise handling</li>
+                <li>Artifact detection</li>
+                <li>Bad-window rejection</li>
+                <li>Channel quality weighting</li>
+                <li>Amplitude normalisation</li>
+                <li>Distortion-aware spatial processing</li>
+              </ol>
+            </div>
+          </div>
+          <p class="chead" style="margin-top:24px">Same trial, three states</p>
+          <div class="grid g3">
+            <div class="tracebox"><div class="lb"><span>Raw</span><span>AF3</span></div><svg id="tr-raw" viewBox="0 0 300 52" preserveAspectRatio="none"></svg></div>
+            <div class="tracebox"><div class="lb"><span>Conventional</span><span>AF3</span></div><svg id="tr-base" viewBox="0 0 300 52" preserveAspectRatio="none"></svg></div>
+            <div class="tracebox"><div class="lb"><span class="ok">NeuroSpeak</span><span>AF3</span></div><svg id="tr-ns" viewBox="0 0 300 52" preserveAspectRatio="none"></svg></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">17</span><span class="nm">Preprocessing comparison</span><span class="ch">Ch. 3.6 · 3.7</span>
+        <span class="note">The core experiment on one screen. The only variable that changes between arms is the pipeline.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Temporal segmentation</b></span>
+          <span class="right"><span class="pill ok">Partition integrity enforced</span></span></div>
+        <div class="cbody">
+          <div class="grid g-side">
+            <div>
+              <p class="chead">Window size</p>
+              <div class="radio">
+                <label><span class="rd"></span>250 ms</label>
+                <label><span class="rd"></span>500 ms</label>
+                <label class="on"><span class="rd"></span>1 second</label>
+                <label><span class="rd"></span>2 seconds</label>
+              </div>
+              <p class="chead" style="margin-top:20px">Overlap</p>
+              <div class="tile soft">
+                <div class="kv"><span>Stride</span><b>50%</b></div>
+                <div class="kv"><span>Windows per trial</span><b>3</b></div>
+                <div class="kv"><span>Total windows</span><b>7,412</b></div>
+              </div>
+            </div>
+            <div>
+              <p class="chead">Trial 204, imagined segment</p>
+              <div class="wintrack">
+                <span class="tlabel">ORIGINAL TRIAL · 2.0 S</span>
+                <div class="win" style="left:4%;top:32px;width:44%">WINDOW 1</div>
+                <div class="win" style="left:28%;top:56px;width:44%">WINDOW 2</div>
+              </div>
+              <div class="wintrack" style="height:34px;margin-top:6px">
+                <div class="win" style="left:52%;top:5px;width:44%">WINDOW 3</div>
+              </div>
+              <div class="tile g" style="margin-top:20px">
+                <p class="k" style="color:#1E8E3E">Partition</p>
+                <p class="v" style="font-size:20px">Trial 204 goes to TRAIN</p>
+                <div class="chk" style="margin-top:8px;color:#202124"><span class="ok">&#10003;</span> All 3 derived windows stay in TRAIN</div>
+                <div class="chk" style="color:#202124"><span class="ok">&#10003;</span> No window from this trial appears in VAL or TEST</div>
+                <div class="chk" style="color:#202124"><span class="ok">&#10003;</span> Splitting happens at trial level, before segmentation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">18</span><span class="nm">Temporal segmentation and leakage control</span><span class="ch">Ch. 3.1.4</span>
+        <span class="note">Overlapping windows are the obvious leakage risk. This screen exists to show the panel it is handled.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Models</b></span>
+          <span class="right"><span class="pill ph">Placeholder data</span></span></div>
+        <div class="cbody">
+          <p class="chead">Quick command mode · 10 classes · subject-dependent</p>
+          <table class="rows">
+            <thead><tr><th>Architecture</th><th style="width:26%">Accuracy</th><th class="num">Accuracy</th><th class="num">Macro F1</th><th class="num">Params</th><th class="num">Latency</th></tr></thead>
+            <tbody>
+              <tr><td>1D CNN</td><td><span class="bar"><i style="width:72.4%"></i></span></td><td class="num">72.4%</td><td class="num">0.70</td><td class="num">184 K</td><td class="num">22 ms</td></tr>
+              <tr><td>BiLSTM</td><td><span class="bar"><i style="width:74.1%"></i></span></td><td class="num">74.1%</td><td class="num">0.72</td><td class="num">311 K</td><td class="num">36 ms</td></tr>
+              <tr class="best"><td>CNN-BiLSTM</td><td><span class="bar"><i class="v3" style="width:78.8%"></i></span></td><td class="num">78.8%</td><td class="num">0.77</td><td class="num">402 K</td><td class="num">43 ms</td></tr>
+              <tr><td>EEGNet-derived baseline</td><td><span class="bar"><i class="v2" style="width:75.3%"></i></span></td><td class="num">75.3%</td><td class="num">0.74</td><td class="num">&nbsp;&nbsp;12 K</td><td class="num">14 ms</td></tr>
+            </tbody>
+          </table>
+          <div class="grid g3" style="margin-top:20px">
+            <div class="tile g"><p class="k">Selected for real-time</p><p class="v" style="font-size:20px">CNN-BiLSTM</p><p class="m">Best macro F1 within the latency budget</p></div>
+            <div class="tile soft"><p class="k">Chance accuracy</p><p class="v">10<small>%</small></p><p class="m">10-class closed set</p></div>
+            <div class="tile soft"><p class="k">Latency budget</p><p class="v">&lt;100<small> ms</small></p><p class="m">Window to decision to app</p></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">19</span><span class="nm">Model comparison</span><span class="ch">Ch. 3.5</span>
+        <span class="note">Every number here is illustrative. Keep the placeholder pill in the Figma frame so nobody screenshots it as a result.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Evaluation</b></span></div>
+        <div class="cbody">
+          <div style="margin-bottom:20px">
+            <span class="seg"><span>Subject-dependent</span><span class="on">Subject-independent</span><span>Calibrated</span></span>
+          </div>
+          <div class="grid g-side">
+            <div>
+              <p class="chead">Subject-independent split</p>
+              <div class="tile soft">
+                <div class="kv"><span>Held-out participant</span><b>P014</b></div>
+                <div class="kv"><span>Training subjects</span><b>P001 to P013</b></div>
+                <div class="kv"><span>Validation</span><b>P012, P013</b></div>
+                <div class="kv"><span>Testing</span><b>P014 only</b></div>
+                <div class="kv"><span>Folds</span><b>14, leave-one-subject-out</b></div>
+              </div>
+            </div>
+            <div>
+              <p class="chead">Integrity checks</p>
+              <div class="tile g">
+                <div class="chk" style="color:#202124"><span class="ok">&#10003;</span> No participant appears in both train and test</div>
+                <div class="chk" style="color:#202124"><span class="ok">&#10003;</span> No trial appears in both train and test</div>
+                <div class="chk" style="color:#202124"><span class="ok">&#10003;</span> All windows inherit their parent trial partition</div>
+                <div class="chk" style="color:#202124"><span class="ok">&#10003;</span> Normalisation statistics fitted on train only</div>
+                <div class="chk" style="color:#202124"><span class="ok">&#10003;</span> Identical partitions used by both preprocessing arms</div>
+              </div>
+              <p class="mono dimtext" style="font-size:11.5px;margin-top:14px">
+                Calibrated mode adds a short per-participant adaptation set drawn from held-out session 01, reported separately from the pure subject-independent figure.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">20</span><span class="nm">Evaluation settings</span><span class="ch">Ch. 3.9</span></figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Results</b></span>
+          <span class="right"><span class="pill ph">Placeholder data</span></span></div>
+        <div class="cbody">
+          <div style="margin-bottom:20px"><span class="seg"><span class="on">Quick commands</span><span>Alphabet</span><span>Numeric</span></span></div>
+          <div class="grid g-side">
+            <div>
+              <p class="chead">Quick command mode · CNN-BiLSTM · NeuroSpeak arm</p>
+              <div class="grid g3">
+                <div class="tile b"><p class="k">Accuracy</p><p class="v">72.4<small>%</small></p><p class="m">chance 10%</p></div>
+                <div class="tile soft"><p class="k">Balanced accuracy</p><p class="v">71.8<small>%</small></p></div>
+                <div class="tile soft"><p class="k">Macro F1</p><p class="v">0.71</p></div>
+                <div class="tile soft"><p class="k">Precision</p><p class="v">0.73</p></div>
+                <div class="tile soft"><p class="k">Recall</p><p class="v">0.72</p></div>
+                <div class="tile soft"><p class="k">AUC</p><p class="v">0.83</p></div>
+              </div>
+              <div class="tile" style="margin-top:18px">
+                <div class="kv"><span>Trials rejected by confidence layer</span><b class="warnc">8.2%</b></div>
+                <div class="kv"><span>Trials rejected by signal quality</span><b class="warnc">3.1%</b></div>
+                <div class="kv"><span>Accuracy on accepted trials only</span><b>81.6%</b></div>
+              </div>
+            </div>
+            <div>
+              <p class="chead">Confusion matrix, row is true class</p>
+              <div class="cm" id="cm"></div>
+              <p class="mono dimtext" style="font-size:11px;margin-top:12px">Values are proportions per true class. Shading intensity encodes recall.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">21</span><span class="nm">Classification results</span><span class="ch">Ch. 3.9</span></figcaption>
+    </figure>
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Results: alphabet and numeric</b></span>
+          <span class="right"><span class="pill ph">Placeholder data</span></span></div>
+        <div class="cbody">
+          <div class="grid g2">
+            <div>
+              <p class="chead">Alphabet mode · 26 classes</p>
+              <div class="tile soft">
+                <div class="kv"><span>Character accuracy</span><b>61.4%</b></div>
+                <div class="kv"><span>Character error rate</span><b>38.6%</b></div>
+                <div class="kv"><span>Completed-word accuracy</span><b>52.8%</b></div>
+                <div class="kv"><span>Mean time per accepted character</span><b>3.1 s</b></div>
+                <div class="kv"><span>Mean time per word</span><b>18.7 s</b></div>
+                <div class="kv"><span>Chance accuracy</span><b class="dimtext">3.8%</b></div>
+              </div>
+              <p class="mono dimtext" style="font-size:11.5px;margin-top:12px">Word-level figures are reported with autocomplete disabled, then again with it enabled, so the classifier contribution stays separable.</p>
+            </div>
+            <div>
+              <p class="chead">Numeric mode · 10 classes</p>
+              <div class="tile soft">
+                <div class="kv"><span>Digit accuracy</span><b>78.1%</b></div>
+                <div class="kv"><span>Sequence accuracy</span><b>65.4%</b></div>
+                <div class="kv"><span>Mean time per accepted digit</span><b>2.8 s</b></div>
+                <div class="kv"><span>Mean time per multi-digit entry</span><b>10.4 s</b></div>
+                <div class="kv"><span>Mean digits per entry</span><b>3.4</b></div>
+                <div class="kv"><span>Chance accuracy</span><b class="dimtext">10%</b></div>
+              </div>
+              <p class="mono dimtext" style="font-size:11.5px;margin-top:12px">Sequence accuracy counts an entry correct only when every digit in it is correct.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">22 · 23</span><span class="nm">Alphabet and numeric evaluation</span><span class="ch">Ch. 3.9</span>
+        <span class="note">Split into two Figma frames. Shown here side by side because the metric shape is deliberately parallel.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Real-time test</b></span>
+          <span class="right"><span class="live"><i></i>INFERENCE ACTIVE</span></span></div>
+        <div class="cbody">
+          <div class="pipe" style="margin-bottom:22px">
+            <div class="st"><p class="k">EEG window</p><div class="s"><span class="ok">&#10003;</span> 2.0 s, 14 ch</div></div>
+            <div class="st"><p class="k">Preprocessing</p><div class="s"><span class="ok">&#10003;</span> NeuroSpeak arm</div></div>
+            <div class="st"><p class="k">Classifier</p><div class="s"><span class="ok">&#10003;</span> CNN-BiLSTM</div></div>
+            <div class="st"><p class="k">Decision layer</p><div class="s"><span class="ok">&#10003;</span> Accepted</div></div>
+            <div class="st"><p class="k">API to Flutter</p><div class="s"><span class="ok">&#10003;</span> Sent, 42 ms</div></div>
+          </div>
+          <div class="grid g-side">
+            <div>
+              <p class="chead">Class probabilities</p>
+              <div class="probs">
+                <div class="prob top"><span class="pn">WATER</span><span class="gauge"><i style="width:74%"></i><span class="thr" style="left:70%"></span></span><span class="pv">0.74</span></div>
+                <div class="prob"><span class="pn">HELP</span><span class="gauge"><i style="width:12%"></i><span class="thr" style="left:70%"></span></span><span class="pv">0.12</span></div>
+                <div class="prob"><span class="pn">FOOD</span><span class="gauge"><i style="width:6%"></i><span class="thr" style="left:70%"></span></span><span class="pv">0.06</span></div>
+                <div class="prob"><span class="pn">PAIN</span><span class="gauge"><i style="width:3%"></i><span class="thr" style="left:70%"></span></span><span class="pv">0.03</span></div>
+                <div class="prob"><span class="pn">TOILET</span><span class="gauge"><i style="width:2%"></i><span class="thr" style="left:70%"></span></span><span class="pv">0.02</span></div>
+                <div class="prob"><span class="pn dimtext">+5 more</span><span class="gauge"><i style="width:3%"></i><span class="thr" style="left:70%"></span></span><span class="pv">0.03</span></div>
+              </div>
+              <p class="mono dimtext" style="font-size:11px;margin-top:12px">Amber marker shows the 0.70 confidence threshold.</p>
+            </div>
+            <div>
+              <p class="chead">Decision layer</p>
+              <div class="grid g2" style="gap:12px">
+                <div class="decide acc">
+                  <p class="mono" style="font-size:10px;letter-spacing:.14em;color:#80868B;margin:0">THIS TRIAL</p>
+                  <p class="big ok">Accepted</p>
+                  <div class="kv" style="margin-top:10px"><span>Top probability</span><b>0.74</b></div>
+                  <div class="kv"><span>Confidence threshold</span><b>0.70</b></div>
+                  <div class="kv"><span>Signal quality score</span><b>0.91</b></div>
+                  <div class="kv"><span>Quality threshold</span><b>0.75</b></div>
+                  <div class="kv"><span>Sent to app</span><b class="ok">WATER</b></div>
+                </div>
+                <div class="decide rej">
+                  <p class="mono" style="font-size:10px;letter-spacing:.14em;color:#80868B;margin:0">PREVIOUS TRIAL</p>
+                  <p class="big warnc">Retry requested</p>
+                  <div class="kv" style="margin-top:10px"><span>Top probability</span><b class="warnc">0.46</b></div>
+                  <div class="kv"><span>Confidence threshold</span><b>0.70</b></div>
+                  <div class="kv"><span>Signal quality score</span><b>0.88</b></div>
+                  <div class="kv"><span>Failing criterion</span><b class="warnc">Confidence</b></div>
+                  <div class="kv"><span>Sent to app</span><b>Retry 06a</b></div>
+                </div>
+              </div>
+              <p class="mono dimtext" style="font-size:11.5px;margin-top:14px">
+                Both criteria must pass. A failing quality score routes the app to screen 06b instead of 06a.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">24</span><span class="nm">Live inference monitor</span><span class="ch">Ch. 3.8 · 3.10</span>
+        <span class="note">Mirrors the architecture diagram: probabilities plus quality score, then decision, then accepted result or retry.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="cframe">
+        <div class="cbar"><span class="tl"><i></i><i></i><i></i></span><span class="crumb">Research Console / <b>Practical feasibility</b></span>
+          <span class="right"><span class="pill ph">Placeholder data</span><span class="pill">P-014 · 3 sessions</span></span></div>
+        <div class="cbody">
+          <p class="chead">Setup and recording</p>
+          <div class="grid g4" style="margin-bottom:24px">
+            <div class="tile soft"><p class="k">Headset setup time</p><p class="v">06:42</p><p class="m">median across sessions</p></div>
+            <div class="tile soft"><p class="k">Acceptable contacts</p><p class="v">13<small> / 14</small></p><p class="m">92.9% of channels</p></div>
+            <div class="tile g"><p class="k">Usable recording rate</p><p class="v">92.4<small>%</small></p><p class="m">trials surviving rejection</p></div>
+            <div class="tile soft"><p class="k">Wireless interruptions</p><p class="v">1<small> / session</small></p><p class="m">median</p></div>
+          </div>
+          <p class="chead">Real-time responsiveness</p>
+          <div class="grid g4" style="margin-bottom:24px">
+            <div class="tile b"><p class="k">Median inference latency</p><p class="v">41<small> ms</small></p><p class="m">window to decision</p></div>
+            <div class="tile soft"><p class="k">End-to-end latency</p><p class="v">42<small> ms</small></p><p class="m">to text on screen</p></div>
+            <div class="tile soft"><p class="k">Accepted selections / min</p><p class="v">7.2</p></div>
+            <div class="tile soft"><p class="k">Comfort rating</p><p class="v">4<small> / 5</small></p><p class="m">participant-reported</p></div>
+          </div>
+          <p class="chead">Time to communicate, by mode</p>
+          <table class="rows">
+            <thead><tr><th>Mode</th><th>Unit of communication</th><th class="num">Mean time</th><th class="num">Retry rate</th><th style="width:22%">Relative speed</th></tr></thead>
+            <tbody>
+              <tr><td>Quick commands</td><td class="dimtext">One complete intent</td><td class="num">4.2 s</td><td class="num">8.2%</td><td><span class="bar"><i style="width:100%"></i></span></td></tr>
+              <tr><td>Alphabet</td><td class="dimtext">One accepted character</td><td class="num">3.1 s</td><td class="num">14.7%</td><td><span class="bar"><i class="v2" style="width:74%"></i></span></td></tr>
+              <tr><td>Numeric</td><td class="dimtext">One accepted digit</td><td class="num">2.8 s</td><td class="num">9.4%</td><td><span class="bar"><i class="v3" style="width:67%"></i></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption class="cap"><span class="num">25</span><span class="nm">Practical feasibility</span><span class="ch">Ch. 3.11</span>
+        <span class="note">The screen that answers whether someone could actually live with this, rather than whether the classifier is good.</span>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+<script>
+(function(){
+  'use strict';
+  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+  function signal(n,seed,opts){
+    var r=rng(seed),o=opts||{},out=new Array(n),i,v,smooth=0;
+    var noise=o.noise==null?1:o.noise;
+    var drift=o.drift==null?0:o.drift;
+    var artifact=o.artifact==null?0:o.artifact;
+    for(i=0;i<n;i++){
+      v =Math.sin(i*0.21+seed)*0.45;
+      v+=Math.sin(i*0.53+seed*1.7)*0.30;
+      v+=Math.sin(i*1.07+seed*0.4)*0.18;
+      v+=(r()-0.5)*2*noise;
+      v+=Math.sin(i*0.021+seed)*drift;
+      if(artifact){
+        var a1=Math.exp(-Math.pow((i-n*0.28)/(n*0.018),2));
+        var a2=Math.exp(-Math.pow((i-n*0.66)/(n*0.014),2));
+        v+=(a1+a2*0.8)*artifact;
+      }
+      smooth=smooth*(o.smooth||0)+v*(1-(o.smooth||0));
+      out[i]=smooth;
+    }
+    return out;
+  }
+  function toPath(data,w,h,scale){
+    var n=data.length,mid=h/2,d='',i,x,y;
+    for(i=0;i<n;i++){
+      x=(i/(n-1))*w;
+      y=mid-data[i]*scale;
+      y=Math.max(1,Math.min(h-1,y));
+      d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    return d;
+  }
+  function svgPath(d,color,width){
+    return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+(width||1)+'" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+  }
+
+  var ELECTRODES=[
+    ['AF3',78,48,'good',0.94],['AF4',122,48,'good',0.93],
+    ['F7',44,64,'good',0.90],['F3',72,70,'good',0.95],
+    ['F4',128,70,'good',0.92],['F8',156,64,'good',0.88],
+    ['FC5',52,90,'fair',0.71],['FC6',148,90,'poor',0.38],
+    ['T7',32,101,'good',0.86],['T8',168,101,'good',0.89],
+    ['P7',48,140,'good',0.91],['P8',152,140,'good',0.90],
+    ['O1',82,162,'good',0.93],['O2',118,162,'good',0.94]
+  ];
+  var COLORS={good:'#1E8E3E',fair:'#E37400',poor:'#D93025'};
+
+  var g=document.getElementById('electrodes');
+  if(g){
+    var s='';
+    ELECTRODES.forEach(function(e){
+      var c=COLORS[e[3]];
+      s+='<circle cx="'+e[1]+'" cy="'+e[2]+'" r="9" fill="'+c+'" opacity="0.16"/>';
+      s+='<circle cx="'+e[1]+'" cy="'+e[2]+'" r="4.5" fill="'+c+'"/>';
+      s+='<text class="el-lbl" x="'+e[1]+'" y="'+(e[2]-11)+'" text-anchor="middle">'+e[0]+'</text>';
+    });
+    g.innerHTML=s;
+  }
+
+  var ct=document.getElementById('chanTable');
+  if(ct){
+    ct.innerHTML=ELECTRODES.map(function(e){
+      var c=COLORS[e[3]];
+      return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #EDF0F3;break-inside:avoid">'
+        +'<span style="width:8px;height:8px;border-radius:50%;background:'+c+';flex:0 0 auto"></span>'
+        +'<span class="mono" style="font-size:12px;color:#202124;width:34px">'+e[0]+'</span>'
+        +'<span class="mono" style="font-size:11px;color:'+c+';text-transform:capitalize">'+e[3]+'</span>'
+        +'<span class="mono" style="font-size:11px;color:#80868B;margin-left:auto">'+e[4].toFixed(2)+'</span></div>';
+    }).join('');
+  }
+
+  var bal=document.getElementById('balance');
+  if(bal){
+    var classes=[['WATER',11],['YES',11],['HELP',10],['NO',10]];
+    bal.innerHTML=classes.map(function(c){
+      return '<div style="display:grid;grid-template-columns:56px 1fr 34px;align-items:center;gap:10px;padding:7px 0">'
+        +'<span class="mono" style="font-size:11px;color:#202124">'+c[0]+'</span>'
+        +'<span class="bar"><i style="width:'+(c[1]/12*100)+'%"></i></span>'
+        +'<span class="mono" style="font-size:11px;color:#80868B;text-align:right">'+c[1]+'</span></div>';
+    }).join('');
+  }
+
+  var mon=document.getElementById('monitor');
+  if(mon){
+    var chans=[['AF3','good'],['F7','good'],['FC5','fair'],['T7','good'],['FC6','poor'],['AF4','good']];
+    mon.innerHTML=chans.map(function(c,i){
+      var col=c[1]==='good'?'#1A73E8':COLORS[c[1]];
+      var noisy=c[1]==='poor'?1.9:(c[1]==='fair'?1.0:0.6);
+      var data=signal(600,i*53+11,{noise:noisy,drift:0.5,smooth:0.4});
+      var d1=toPath(data,600,38,5.5);
+      return '<div class="chanrow"><span class="cn">'+c[0]+'</span>'
+        +'<span class="cw"><svg viewBox="0 0 1200 38" preserveAspectRatio="none">'
+        +'<g class="scroll-g">'+svgPath(d1,col,1.1)
+        +'<g transform="translate(600,0)">'+svgPath(d1,col,1.1)+'</g></g></svg></span>'
+        +'<span class="cq" style="color:'+col+'">'+c[1]+'</span></div>';
+    }).join('');
+  }
+
+  function fill(id,opts,color,scale){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.innerHTML='<line x1="0" y1="26" x2="300" y2="26" stroke="#E4E7EB"/>'
+      +svgPath(toPath(signal(400,7,opts),300,52,scale),color,1.2);
+  }
+  fill('tr-raw', {noise:1.5,drift:3.2,artifact:5.5,smooth:0.25},'#80868B',3.0);
+  fill('tr-base',{noise:0.85,drift:0.0,artifact:2.2,smooth:0.55},'#8430CE',4.5);
+  fill('tr-ns',  {noise:0.35,drift:0.0,artifact:0.0,smooth:0.72},'#1E8E3E',6.5);
+
+  var cm=document.getElementById('cm');
+  if(cm){
+    var L=['YES','NO','HELP','WATER','FOOD','PAIN','TOILET','HOT','COLD','TIRED'];
+    var r=rng(99),html='<span></span>';
+    L.forEach(function(l){html+='<span class="cl">'+l+'</span>';});
+    for(var i=0;i<10;i++){
+      html+='<span class="rl">'+L[i]+'</span>';
+      var row=[],sum=0,j;
+      for(j=0;j<10;j++){var v=i===j?0.55+r()*0.3:r()*0.09;row.push(v);sum+=v;}
+      for(j=0;j<10;j++){
+        var p=row[j]/sum;
+        var bg=p<0.03?'#F5F7F9':'rgba(26,115,232,'+(0.08+p*0.92).toFixed(2)+')';
+        var fg=p>0.45?'#FFFFFF':(p<0.10?'#9AA0A6':'#202124');
+        html+='<span class="cell" style="background:'+bg+';color:'+fg+'">'+(p<0.03?'':Math.round(p*100))+'</span>';
+      }
+    }
+    cm.innerHTML=html;
+  }
+})();
+</script>
+</body>
+</html>
